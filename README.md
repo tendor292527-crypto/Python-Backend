@@ -1,156 +1,87 @@
-<div id="top"></div>
+# Python Backend
 
-[![Stargazers][stars-shield]][stars-url]
-[![MIT License][license-shield]][license-url]
-[![LinkedIn][linkedin-shield]][linkedin-url]
+This is a desktop application built in Python for managing projects, tasks, employees, and messages using a graphical user interface powered by Tkinter.
 
+## 🚀 Features
 
+- **User accounts:** Register and log in with unique usernames.
+- **Employee management:** Add and assign employees to projects.
+- **Project CRUD:** Create, read, update, and delete projects with client info, time estimations, and due dates.
+- **Task management:** Create tasks, assign them to employees, set statuses and priorities.
+- **Project messages:** Leave notes or messages within a project scope.
+- **Boards & views:** Visual boards for projects and tasks, including project and task detail views.
+- **Validation & persistence:** Input validation and JSON-based data persistence (`db/` directory).
 
-<!-- PROJECT LOGO -->
-<br />
-<div align="center">
-  <a href="https://github.com/mkokonyan/GUI_PM">
-    <img src="https://drive.google.com/uc?export=view&id=1zwgFNB_4Zv0_SsEa_4id08BM0oKq7vTM" alt="Logo" width="85" height="60">
-  </a>
+## 📁 Project Structure
 
-<h3 align="center">KoProject</h3>
+```
+main.py              # entry point of the application
+controller/          # controllers that connect views with services
+dao/                 # data access objects for JSON repositories
+entity/              # domain models (Employee, Project, Task, etc.)
+exceptions/          # custom exception classes
+helpers/             # utilities (ID generation, JSON helpers)
+validators/          # input validation logic
+services/            # business logic and application rules
+view/                # Tkinter-based GUI views
+static/              # static assets used by views (images, styles)
+db/                  # JSON files storing application data
+```
 
-  <p align="center">
-   The application provides to company‘s employees possibility to check details of all projects and tasks they assigned. This will helping them to manage their time properly and be able finish the project within the time specified by the client.
-    <br />
-    <a href="https://github.com/mkokonyan/GUI_PM/tree/main/docs"><strong>Explore the docs »</strong></a>
-    <br />
-  </p>
-</div>
+## 🛠️ Requirements
 
+- Python 3.8 or newer
+- Tkinter (usually included with standard Python installations)
 
+No external dependencies are required beyond the Python standard library.
 
+## 💡 Getting Started
 
-<details>
-  <summary>Table of Contents</summary>
-  <ol>
-    <li>
-      <a href="#about-the-project">About The Project</a>
-      <ul>
-        <li><a href="#built-with">Built With</a></li>
-      </ul>
-    </li>
-    <li>
-      <a href="#getting-started">Getting Started</a>
-      <ul>
-        <li><a href="#installation">Installation</a></li>
-      </ul>
-    </li>
-    <li><a href="#usage">Usage</a></li>
-    <li><a href="#roadmap">Roadmap</a></li>
-    <li><a href="#license">License</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ol>
-</details>
-
-
-## About The Project
-![Welcome view][welcomeview-url]
-
-
-<p align="right">(<a href="#top">back to top</a>)</p>
-
-
-
-### Built With
-
-* [Python](https://www.python.org/)
-* [tkinter](https://docs.python.org/3/library/tkinter.html)
-* [Figma](https://www.figma.com)
-
-<p align="right">(<a href="#top">back to top</a>)</p>
-
-
-
-
-## Getting Started
-
-
-### Installation
-
-1. Clone the repo
-   ```sh
-   git clone https://github.com/mkokonyan/GUI_PM.git
-   ```
-3. Install all Python libraries
-   ```sh
-   pip install -r requirements.txt
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/your-username/Python-Backend.git
+   cd Python-Backend
    ```
 
-<p align="right">(<a href="#top">back to top</a>)</p>
+2. **Run the application**
+   ```bash
+   python main.py
+   ```
 
+3. **Use the GUI**
+   - Register a new account or log in with an existing username.
+   - Create projects, tasks, and assign employees.
+   - Navigate through boards, messages, and edit details via provided views.
 
+4. **Data persistence**
+   - All data is stored as JSON files in the `db/` directory.
+   - The application automatically loads and saves changes as you interact with it.
 
-<!-- USAGE EXAMPLES -->
-## Usage
+## 🧩 Extending the Application
 
+The codebase follows a clean MVC-style separation:
 
-<img src="https://github.com/mkokonyan/GUI_PM/blob/main/docs/demo/login_view.png" data-canonical-src="https://github.com/mkokonyan/GUI_PM/blob/main/docs/demo/login_view.png" width="720" height="500" />
+- **Data layer (DAO)** uses repository patterns for JSON storage
+- **Service layer** contains business rules and validation
+- **Controller layer** mediates between GUI and services
+- **View layer** handles user interaction and display via Tkinter
 
-<img src="https://github.com/mkokonyan/GUI_PM/blob/main/docs/demo/registration_form.png" data-canonical-src="https://github.com/mkokonyan/GUI_PM/blob/main/docs/demo/registration_form.png" width="720" height="500" />
+You can easily add new features (e.g., new entities or views) by following these patterns.
 
-<img src="https://github.com/mkokonyan/GUI_PM/blob/main/docs/demo/main_view.png" data-canonical-src="https://github.com/mkokonyan/GUI_PM/blob/main/docs/demo/main_view.png" width="720" height="500" />
+## 📄 Documentation
 
-<img src="https://github.com/mkokonyan/GUI_PM/blob/main/docs/demo/project_messages_view.png" data-canonical-src="https://github.com/mkokonyan/GUI_PM/blob/main/docs/demo/project_messages_view.png" width="720" height="500" />
+Additional design documents are available in the `docs/` folder, including a project summary and entity diagrams.
 
-<img src="https://github.com/mkokonyan/GUI_PM/blob/main/docs/demo/tasks_view.png" data-canonical-src="https://github.com/mkokonyan/GUI_PM/blob/main/docs/demo/tasks_view.png" width="720" height="500" />
+## 🔧 Development Notes
 
+- `helpers/id_generator_uuid.py` generates unique identifiers for entities.
+- Validators ensure data consistency (lengths, date formats, assignment rules).
+- JSON repositories (`dao/json_repository.py`) abstract file operations.
 
-<p align="right">(<a href="#top">back to top</a>)</p>
+## 📝 License
 
+This project is licensed under [LICENSE.md](LICENSE.md).
 
+---
 
-
-## Roadmap
-
-- [ ] Login/Logout
-    - [ ] Admin role
-    - [ ] Employee role
-- [ ] User registration / Edit profile
-- [ ] Project messages view
-- [ ] Projects view
-    - [ ] Project CRUD operations (only for Admin)
-    - [ ] Project read operations (for everyone)
- - [ ] Tasks KANBAN like view
-    - [ ] Task drag and drop
-    - [ ] Task CRUD operations 
- 
-
-<p align="right">(<a href="#top">back to top</a>)</p>
-
-
-
-
-## License
-
-Distributed under the MIT License. See `LICENSE.md` for more information.
-
-<p align="right">(<a href="#top">back to top</a>)</p>
-
-
-## Contact
-
-Martin Kokonyan - [LinkedIn](https://www.linkedin.com/in/martin-kokonyan-29b7239b/) - mkokonyan@gmail.com
-
-Project Link: [https://github.com/mkokonyan/GUI_PM](https://github.com/mkokonyan/GUI_PM)
-
-<p align="right">(<a href="#top">back to top</a>)</p>
-
-
-
-
-[stars-shield]: https://img.shields.io/github/stars/mkokonyan/GUI_PM?style=for-the-badge
-[stars-url]: https://github.com/mkokonyan/GUI_PM/stargazers
-[license-shield]: https://img.shields.io/github/license/mkokonyan/GUI_PM?style=for-the-badge
-[license-url]: https://github.com/mkokonyan/GUI_PM/blob/main/LICENSE.md
-[linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
-[linkedin-url]: https://www.linkedin.com/in/martin-kokonyan-29b7239b/
-[welcomeview-url]: https://github.com/mkokonyan/GUI_PM/blob/main/docs/demo/welcome_view.png
-
-
-
+Feel free to explore, modify, or contribute to this project!
